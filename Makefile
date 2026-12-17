@@ -2,19 +2,21 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -O2
 
-LIBS = -lssl -lcrypto -lws2_32
-
 TARGET = server.exe
 
-SOURCE = server.c
+SOURCES = server.c ssl_utils.c server_socket.c client_handler.c
+
+LIBS = -lssl -lcrypto -lws2_32
 
 all: $(TARGET)
 
-$(TARGET): $(SOURCE)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCE) $(LIBS)
+$(TARGET): $(SOURCES)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCES) $(LIBS)
 
 clean:
 	rm -f $(TARGET)
 
 run: $(TARGET)
 	./$(TARGET)
+
+.PHONY: all clean run
