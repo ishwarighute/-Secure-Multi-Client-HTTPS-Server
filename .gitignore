@@ -1,0 +1,17 @@
+# Compiled executable
+server.exe
+server
+
+# Object files
+*.o
+*.obj
+
+# Private SSL key
+certs/server.key
+
+# Temporary files
+*.tmp
+*.log
+
+# VS Code settings
+.vscode/
